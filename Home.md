@@ -9,7 +9,7 @@
 
 <dl>
 <dt><a href="#mergeDeep">mergeDeep(target, ...source, [options])</a> ⇒ <code>object</code></dt>
-<dd><p>Mutable merge of nested objects.
+<dd><p>Deep merge of nested objects (mutates 1st argument by default0.
 Supports skipping of keys using skipFunc callback.</p>
 </dd>
 <dt><a href="#plainify">plainify(target, [condition])</a> ⇒ <code>object</code></dt>
@@ -24,13 +24,13 @@ Supports skipping of keys using skipFunc callback.</p>
 
 * [Config](#Config)
     * [new Config(config, defaults)](#new_Config_new)
-    * _static_
-        * [._p.add(config, defaults, [options])](#Config._p.add) ⇒ [<code>Config</code>](#Config)
-        * [._p.getDefault(propStr)](#Config._p.getDefault) ⇒ <code>\*</code>
-        * [._p.getMetaYargsObj(propStr)](#Config._p.getMetaYargsObj) ⇒ <code>object</code>
-        * [._p.runFromCmd(propStr, cb)](#Config._p.runFromCmd)
+    * _instance_
+        * [.add(config, defaults, [options])](#Config+add) ⇒ [<code>Config</code>](#Config)
+        * [.getDefault(propStr)](#Config+getDefault) ⇒ <code>\*</code>
+        * [.getMetaYargsObj(propStr)](#Config+getMetaYargsObj) ⇒ <code>object</code>
+        * [.runFromCmd(propStr, cb)](#Config+runFromCmd)
     * _inner_
-        * [~runFromCmdCallback](#Config..runFromCmdCallback) : <code>function</code>
+        * [~RunFromCmdCallback](#Config..RunFromCmdCallback) : <code>function</code>
 
 <a name="new_Config_new"></a>
 
@@ -43,12 +43,12 @@ Provides helper functions and meta descriptions for embedded configs.
 | config | <code>object</code> | current configuration (leave empty {} if you want all current values to equal defaults) |
 | defaults | <code>object</code> | default configuration |
 
-<a name="Config._p.add"></a>
+<a name="Config+add"></a>
 
-### Config._p.add(config, defaults, [options]) ⇒ [<code>Config</code>](#Config)
+### config.add(config, defaults, [options]) ⇒ [<code>Config</code>](#Config)
 Add more config options (overrides repeated ones).
 
-**Kind**: static method of [<code>Config</code>](#Config)  
+**Kind**: instance method of [<code>Config</code>](#Config)  
 **Returns**: [<code>Config</code>](#Config) - resulting config (reference to this)  
 
 | Param | Type | Description |
@@ -59,47 +59,48 @@ Add more config options (overrides repeated ones).
 | [options.arrayBehavior] | <code>number</code> | a flag identifying behavior of deep merge for arrays: 0 (default) - replace with copy, 1 - append (push), 2 - replace with link (will mutate source). |
 | [options.skipFunc] | <code>function</code> | function that gets current target and source properties and returns true if this copy operation should be skipped. Note that target property can be undefined if it is a new property for target. |
 
-<a name="Config._p.getDefault"></a>
+<a name="Config+getDefault"></a>
 
-### Config._p.getDefault(propStr) ⇒ <code>\*</code>
+### config.getDefault(propStr) ⇒ <code>\*</code>
 Get the default value of a property in a format like "formula.output".
 
-**Kind**: static method of [<code>Config</code>](#Config)  
+**Kind**: instance method of [<code>Config</code>](#Config)  
 **Returns**: <code>\*</code> - value of the property or undefined  
 
 | Param | Type | Description |
 | --- | --- | --- |
 | propStr | <code>string</code> | Reference to a property as a "." delimited string |
 
-<a name="Config._p.getMetaYargsObj"></a>
+<a name="Config+getMetaYargsObj"></a>
 
-### Config._p.getMetaYargsObj(propStr) ⇒ <code>object</code>
+### config.getMetaYargsObj(propStr) ⇒ <code>object</code>
 Get the meta object in a format suitable for usage() function of yargs library.
 
-**Kind**: static method of [<code>Config</code>](#Config)  
+**Kind**: instance method of [<code>Config</code>](#Config)  
 
 | Param | Type | Description |
 | --- | --- | --- |
 | propStr | <code>Array.&lt;string&gt;</code> | property object reference. |
 
-<a name="Config._p.runFromCmd"></a>
+<a name="Config+runFromCmd"></a>
 
-### Config._p.runFromCmd(propStr, cb)
+### config.runFromCmd(propStr, cb)
 Starts command-line application with yargs, supporting piped inputs.
 
-**Kind**: static method of [<code>Config</code>](#Config)  
+**Kind**: instance method of [<code>Config</code>](#Config)  
 
 | Param | Type | Description |
 | --- | --- | --- |
 | propStr | <code>string</code> | where to look for settings (e.g. inside 'formula' property); leave empty to use whole config |
-| cb | [<code>runFromCmdCallback</code>](#Config..runFromCmdCallback) | calls when done |
+| cb | [<code>RunFromCmdCallback</code>](#Config..RunFromCmdCallback) | calls when done |
 
-<a name="Config..runFromCmdCallback"></a>
+<a name="Config..RunFromCmdCallback"></a>
 
-### Config~runFromCmdCallback : <code>function</code>
+### Config~RunFromCmdCallback : <code>function</code>
 **Kind**: inner typedef of [<code>Config</code>](#Config)  
+**Properties**
 
-| Param | Type | Description |
+| Name | Type | Description |
 | --- | --- | --- |
 | err | <code>Error</code> \| <code>null</code> | returns error as a first argument in case it occurred, null if everything was ok |
 | data | <code>string</code> | input data for a script |
@@ -108,7 +109,7 @@ Starts command-line application with yargs, supporting piped inputs.
 <a name="mergeDeep"></a>
 
 ## mergeDeep(target, ...source, [options]) ⇒ <code>object</code>
-Mutable merge of nested objects.
+Deep merge of nested objects (mutates 1st argument by default0.
 Supports skipping of keys using skipFunc callback.
 
 **Kind**: global function  
@@ -133,4 +134,3 @@ Returns plain copy of an object, where each nested key is converted to "deep.nes
 | --- | --- | --- |
 | target | <code>object</code> |  |
 | [condition] | <code>function</code> | optional function that takes current key and returns true if key does not need to be plainified (false, otherwise). By default, all keys will be plainified. |
-
