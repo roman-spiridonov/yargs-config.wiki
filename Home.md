@@ -8,11 +8,11 @@
 ## Functions
 
 <dl>
-<dt><a href="#mergeDeep">mergeDeep(target, ...source, [options])</a> ⇒ <code>*</code></dt>
+<dt><a href="#mergeDeep">mergeDeep(target, ...source, [options])</a> ⇒ <code>object</code></dt>
 <dd><p>Mutable merge of nested objects.
 Supports skipping of keys using skipFunc callback.</p>
 </dd>
-<dt><a href="#plainify">plainify(target, [condition])</a></dt>
+<dt><a href="#plainify">plainify(target, [condition])</a> ⇒ <code>object</code></dt>
 <dd><p>Returns plain copy of an object, where each nested key is converted to &quot;deep.nested.key&quot;: value.</p>
 </dd>
 </dl>
@@ -107,7 +107,7 @@ Starts command-line application with yargs, supporting piped inputs.
 
 <a name="mergeDeep"></a>
 
-## mergeDeep(target, ...source, [options]) ⇒ <code>\*</code>
+## mergeDeep(target, ...source, [options]) ⇒ <code>object</code>
 Mutable merge of nested objects.
 Supports skipping of keys using skipFunc callback.
 
@@ -124,7 +124,7 @@ Supports skipping of keys using skipFunc callback.
 
 <a name="plainify"></a>
 
-## plainify(target, [condition])
+## plainify(target, [condition]) ⇒ <code>object</code>
 Returns plain copy of an object, where each nested key is converted to "deep.nested.key": value.
 
 **Kind**: global function  
@@ -133,3 +133,4 @@ Returns plain copy of an object, where each nested key is converted to "deep.nes
 | --- | --- | --- |
 | target | <code>object</code> |  |
 | [condition] | <code>function</code> | optional function that takes current key and returns true if key does not need to be plainified (false, otherwise). By default, all keys will be plainified. |
+
