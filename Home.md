@@ -5,12 +5,14 @@ Hence, all API functions of nested-config are also available.
 See [nested-config API docs](https://github.com/roman-spiridonov/nested-config/wiki) for more.
 
 <a name="ConfigYargs"></a>
+
 ## ConfigYargs
 **Kind**: global class  
 
 * [ConfigYargs](#ConfigYargs)
     * [new ConfigYargs(config, defaults)](#new_ConfigYargs_new)
     * [.getMetaYargsObj(propStr)](#ConfigYargs+getMetaYargsObj) ⇒ <code>object</code>
+    * [.runFromCmd(propStr, cb)](#ConfigYargs+runFromCmd)
 
 <a name="new_ConfigYargs_new"></a>
 
@@ -34,3 +36,14 @@ Get the meta object in a format suitable for usage() function of yargs library.
 | --- | --- | --- |
 | propStr | <code>Array.&lt;string&gt;</code> | property object reference. |
 
+<a name="ConfigYargs+runFromCmd"></a>
+
+### configYargs.runFromCmd(propStr, cb)
+Starts command-line application with yargs, supporting piped inputs.
+
+**Kind**: instance method of [<code>ConfigYargs</code>](#ConfigYargs)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| propStr | <code>string</code> | where to look for settings (e.g. inside 'formula' property); leave empty to use whole config |
+| cb | [<code>RunFromCmdCallback</code>](#Config..RunFromCmdCallback) | calls when done |
