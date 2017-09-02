@@ -1,9 +1,3 @@
-## Intro
-ConfigYargs extends Config class from [nested-config](https://github.com/roman-spiridonov/nested-config) package.
-Hence, all API functions of nested-config are also available.
-
-See [nested-config API docs](https://github.com/roman-spiridonov/nested-config/wiki) for more.
-
 <a name="ConfigYargs"></a>
 
 ## ConfigYargs
@@ -47,3 +41,4 @@ Starts command-line application with yargs, supporting piped inputs.
 | --- | --- | --- |
 | propStr | <code>string</code> | where to look for settings (e.g. inside 'formula' property); leave empty to use whole config |
 | cb | [<code>RunFromCmdCallback</code>](#Config..RunFromCmdCallback) | calls when done |
+
