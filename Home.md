@@ -8,8 +8,11 @@ See Config object documentation in nested-config's API docs [here](https://githu
 
 * [ConfigYargs](#ConfigYargs)
     * [new ConfigYargs(config, defaults)](#new_ConfigYargs_new)
-    * [.getMetaYargsObj(propStr)](#ConfigYargs+getMetaYargsObj) ⇒ <code>object</code>
-    * [.runFromCmd(propStr, cb)](#ConfigYargs+runFromCmd)
+    * _instance_
+        * [.getMetaYargsObj(propStr)](#ConfigYargs+getMetaYargsObj) ⇒ <code>object</code>
+        * [.runFromCmd(propStr, cb)](#ConfigYargs+runFromCmd)
+    * _inner_
+        * [~RunFromCmdCallback](#ConfigYargs..RunFromCmdCallback) : <code>function</code>
 
 <a name="new_ConfigYargs_new"></a>
 
@@ -43,5 +46,17 @@ Starts command-line application with yargs, supporting piped inputs.
 | Param | Type | Description |
 | --- | --- | --- |
 | propStr | <code>string</code> | where to look for settings (e.g. inside 'formula' property); leave empty to use whole config |
-| cb | [<code>RunFromCmdCallback</code>](#Config..RunFromCmdCallback) | calls when done |
+| cb | [<code>RunFromCmdCallback</code>](#ConfigYargs..RunFromCmdCallback) | calls when done |
+
+<a name="ConfigYargs..RunFromCmdCallback"></a>
+
+### ConfigYargs~RunFromCmdCallback : <code>function</code>
+**Kind**: inner typedef of [<code>ConfigYargs</code>](#ConfigYargs)  
+**Properties**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| err | <code>Error</code> \| <code>null</code> | returns error as a first argument in case it occurred, null if everything was ok |
+| data | <code>string</code> | input data for a script |
+| argv | <code>object</code> | yargs object (add app-specific instructions) |
 
