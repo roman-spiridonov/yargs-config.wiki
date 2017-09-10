@@ -1,3 +1,6 @@
+ConfigYargs extends Config object [nested-config](https://github.com/roman-spiridonov/nested-config) package.
+See Config object documentation in nested-config's API docs [here](https://github.com/roman-spiridonov/nested-config/wiki).
+
 <a name="ConfigYargs"></a>
 
 ## ConfigYargs
